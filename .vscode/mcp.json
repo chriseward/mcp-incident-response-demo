@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "incident-response-local": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${workspaceFolder}/local/incident_mcp_server.py"]
+    },
+    "incident-response-azure": {
+      "type": "http",
+      "url": "https://<your-app>.azurewebsites.net/runtime/webhooks/mcp",
+      "headers": { "x-functions-key": "${input:functions-mcp-key}" }
+    }
+  },
+  "inputs": [
+    {
+      "id": "functions-mcp-key",
+      "type": "promptString",
+      "description": "mcp_extension system key from the Function App",
+      "password": true
+    }
+  ]
+}
