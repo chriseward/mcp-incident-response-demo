@@ -2,7 +2,7 @@
 
 An MCP (Model Context Protocol) server that gives AI agents a small set of IT incident tools: list open incidents, read one, pull its runbook, acknowledge it, and post a status update.
 
-**Everything here is mock data.** It's a public version of an MCP server I built at work and validated locally against a live ServiceNow instance. The work version stays private; this one uses three made-up incidents.
+**Everything here is mock data.** It's a public version of an MCP server I built for a life sciences tools company and validated locally against a live ServiceNow instance. That version stays private; this one uses three made-up incidents.
 
 ## Why MCP
 
