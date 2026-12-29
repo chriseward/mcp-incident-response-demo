@@ -2,7 +2,7 @@
 
 An MCP (Model Context Protocol) server that gives AI agents a small set of IT incident tools: list open incidents, read one, pull its runbook, acknowledge it, and post a status update.
 
-**Everything here is mock data.** It's a public version of an MCP server I built for a life sciences tools company and validated locally against a live ServiceNow instance. That version stays private; this one uses three made-up incidents.
+**Everything here is mock data.** It's a public version of an MCP server I built for a life sciences tools company and validated locally against a ServiceNow development instance. That version stays private; this one uses three made-up incidents.
 
 ## Why MCP
 
@@ -40,15 +40,19 @@ To use it from an agent, open the repo in VS Code, start the `incident-response-
 
 > Triage the open incidents: pull the runbook for the P1, acknowledge it to Sam, and post a status update.
 
-The agent chains four tool calls on its own.
+The tool names and descriptions are written so an agent can chain the calls on its own.
 
-For Copilot Studio or any remote client, run the Streamable HTTP transport:
+To run the server over Streamable HTTP, the transport Copilot Studio uses:
 
 ```bash
 python incident_mcp_server.py --http   # serves http://127.0.0.1:8000/mcp
 ```
 
+That address only works on your own computer. Copilot Studio needs a public HTTPS address, such as the Azure Functions version once it is deployed.
+
 ## Azure Functions version
+
+The Functions runtime needs local storage, so start [Azurite](https://learn.microsoft.com/azure/storage/common/storage-use-azurite) in a second terminal first.
 
 ```bash
 cd azure
@@ -56,8 +60,12 @@ cp local.settings.sample.json local.settings.json
 func start          # Azure Functions Core Tools v4
 ```
 
-The MCP endpoint is `http://localhost:7071/runtime/webhooks/mcp`. Once deployed, Copilot Studio connects through its Model Context Protocol tool wizard with the function's system key.
+The MCP endpoint is `http://localhost:7071/runtime/webhooks/mcp`. Once deployed, Copilot Studio can connect through its Model Context Protocol tool wizard with the function's system key.
 
 ## How it was built
 
-I directed the design and decisions and used AI as a co-developer for the code. The local server and tool design were tested in MCP Inspector and VS Code agent mode.
+I directed the design and decisions and used AI as a co-developer for the code.
+
+**Tested:** the local server in MCP Inspector over stdio, and the Azure Functions version running locally, in Inspector over Streamable HTTP.
+
+**Not done yet:** an Azure deployment and a Copilot Studio connection. The VS Code config is included as a starting point.
